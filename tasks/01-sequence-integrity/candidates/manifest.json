@@ -1,0 +1,33 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "perturb": null,
+      "failure_class": null,
+      "description": "Three clips with valid producer ids p0/p1/p2 referenced by the playlist.",
+      "produced": {
+        "loads": true,
+        "nframes": 75,
+        "duration_s": 3.0,
+        "frame_hash": "368e344e17d6c232aeff4241f7f5e09e"
+      }
+    },
+    {
+      "name": "wrong_dangling",
+      "label": "wrong",
+      "perturb": {
+        "type": "dangling_producer",
+        "index": 1
+      },
+      "failure_class": "dangling-producer-ref",
+      "description": "The middle playlist entry references producer 'p_missing', which is never defined \u2014 the project fails to load.",
+      "produced": {
+        "loads": true,
+        "nframes": 50,
+        "duration_s": 2.0,
+        "frame_hash": "82d4ead1d678ff6f4676ddc2792b2e32"
+      }
+    }
+  ]
+}

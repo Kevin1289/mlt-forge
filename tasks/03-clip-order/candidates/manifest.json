@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "perturb": null,
+      "failure_class": null,
+      "description": "Order red, green, blue.",
+      "produced": {
+        "loads": true,
+        "nframes": 75,
+        "duration_s": 3.0,
+        "frame_hash": "368e344e17d6c232aeff4241f7f5e09e"
+      }
+    },
+    {
+      "name": "wrong_order",
+      "label": "wrong",
+      "perturb": {
+        "type": "swap_order",
+        "i": 0,
+        "j": 2
+      },
+      "failure_class": "wrong-clip-order",
+      "description": "First and last clips swapped (blue, green, red). Same duration, same frame count \u2014 but the rendered content is wrong, caught only by the per-frame hash.",
+      "produced": {
+        "loads": true,
+        "nframes": 75,
+        "duration_s": 3.0,
+        "frame_hash": "6e189f72ebce26b9a8bd8ca69db22a44"
+      }
+    }
+  ]
+}

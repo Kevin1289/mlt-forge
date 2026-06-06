@@ -1,0 +1,11 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Each clip is 25 frames -> 75 frames / 3.0 s total." },
+    { "name": "wrong_short_clip", "label": "wrong",
+      "perturb": { "type": "set_frames", "index": 1, "frames": 10 },
+      "failure_class": "wrong-clip-length",
+      "description": "The middle clip is only 10 frames, so the timeline is 60 frames / 2.4 s — the off-by-frames math LLMs get wrong." }
+  ]
+}

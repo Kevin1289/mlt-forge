@@ -1,0 +1,339 @@
+{
+  "suite": "mlt-forge",
+  "mode": "live",
+  "categories": [
+    "integrity",
+    "ordering",
+    "timing"
+  ],
+  "tasks": [
+    {
+      "id": "01-sequence-integrity",
+      "title": "Three-clip sequence \u2014 valid producer references",
+      "category": "integrity",
+      "difficulty": "easy",
+      "prompt": "Build an MLT project that plays three 1-second color clips (red, green, blue) back to back at 25 fps. Every playlist entry must reference a producer that exists.",
+      "spec": {
+        "profile": {
+          "width": 320,
+          "height": 180,
+          "fps": 25
+        },
+        "clips": [
+          {
+            "color": "#ff0000",
+            "frames": 25
+          },
+          {
+            "color": "#00ff00",
+            "frames": 25
+          },
+          {
+            "color": "#0000ff",
+            "frames": 25
+          }
+        ]
+      },
+      "golden_summary": "75 frames, 3.0s",
+      "assets": {
+        "video": "assets/01-sequence-integrity.mp4"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Three clips with valid producer ids p0/p1/p2 referenced by the playlist.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[render_match] render matches golden (75 frames, 3.0s)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        },
+        {
+          "name": "wrong_dangling",
+          "label": "wrong",
+          "failure_class": "dangling-producer-ref",
+          "description": "The middle playlist entry references producer 'p_missing', which is never defined \u2014 the project fails to load.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[render_match] render differs: frames 50 vs 75; duration 2.0s vs 3.0s; content (frame hash differs)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p_missing\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        }
+      ]
+    },
+    {
+      "id": "02-clip-duration",
+      "title": "Exact total duration",
+      "category": "timing",
+      "difficulty": "easy",
+      "prompt": "Build a 3-second timeline: three 1-second color clips (red, green, blue) at 25 fps, for exactly 75 frames total.",
+      "spec": {
+        "profile": {
+          "width": 320,
+          "height": 180,
+          "fps": 25
+        },
+        "clips": [
+          {
+            "color": "#ff0000",
+            "frames": 25
+          },
+          {
+            "color": "#00ff00",
+            "frames": 25
+          },
+          {
+            "color": "#0000ff",
+            "frames": 25
+          }
+        ]
+      },
+      "golden_summary": "75 frames, 3.0s",
+      "assets": {
+        "video": "assets/02-clip-duration.mp4"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Each clip is 25 frames -> 75 frames / 3.0 s total.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[render_match] render matches golden (75 frames, 3.0s)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        },
+        {
+          "name": "wrong_short_clip",
+          "label": "wrong",
+          "failure_class": "wrong-clip-length",
+          "description": "The middle clip is only 10 frames, so the timeline is 60 frames / 2.4 s \u2014 the off-by-frames math LLMs get wrong.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[render_match] render differs: frames 60 vs 75; duration 2.4s vs 3.0s; content (frame hash differs)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"9\">\n    <property name=\"length\">10</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"9\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        }
+      ]
+    },
+    {
+      "id": "03-clip-order",
+      "title": "Correct clip order (red \u2192 green \u2192 blue)",
+      "category": "ordering",
+      "difficulty": "medium",
+      "prompt": "Build a timeline that plays the clips in the order red, then green, then blue (25 frames each, 25 fps).",
+      "spec": {
+        "profile": {
+          "width": 320,
+          "height": 180,
+          "fps": 25
+        },
+        "clips": [
+          {
+            "color": "#ff0000",
+            "frames": 25
+          },
+          {
+            "color": "#00ff00",
+            "frames": 25
+          },
+          {
+            "color": "#0000ff",
+            "frames": 25
+          }
+        ]
+      },
+      "golden_summary": "75 frames, 3.0s",
+      "assets": {
+        "video": "assets/03-clip-order.mp4"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Order red, green, blue.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[render_match] render matches golden (75 frames, 3.0s)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        },
+        {
+          "name": "wrong_order",
+          "label": "wrong",
+          "failure_class": "wrong-clip-order",
+          "description": "First and last clips swapped (blue, green, red). Same duration, same frame count \u2014 but the rendered content is wrong, caught only by the per-frame hash.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[render_match] render differs: content (frame hash differs)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        }
+      ]
+    },
+    {
+      "id": "04-dropped-clip",
+      "title": "All four clips present",
+      "category": "timing",
+      "difficulty": "easy",
+      "prompt": "Build a timeline of four 1-second clips (red, green, blue, yellow) at 25 fps \u2014 100 frames total, none dropped.",
+      "spec": {
+        "profile": {
+          "width": 320,
+          "height": 180,
+          "fps": 25
+        },
+        "clips": [
+          {
+            "color": "#ff0000",
+            "frames": 25
+          },
+          {
+            "color": "#00ff00",
+            "frames": 25
+          },
+          {
+            "color": "#0000ff",
+            "frames": 25
+          },
+          {
+            "color": "#ffff00",
+            "frames": 25
+          }
+        ]
+      },
+      "golden_summary": "100 frames, 4.0s",
+      "assets": {
+        "video": "assets/04-dropped-clip.mp4"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "All four clips, 100 frames / 4.0 s.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[render_match] render matches golden (100 frames, 4.0s)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <producer id=\"p3\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ffff00</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p3\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        },
+        {
+          "name": "wrong_dropped",
+          "label": "wrong",
+          "failure_class": "dropped-clip",
+          "description": "The blue clip is missing \u2014 only three clips render (75 frames), a silently shorter timeline.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[render_match] render differs: frames 75 vs 100; duration 3.0s vs 4.0s; content (frame hash differs)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"24\">\n    <property name=\"length\">25</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ffff00</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"24\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"24\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        }
+      ]
+    },
+    {
+      "id": "05-montage-order",
+      "title": "Five-clip montage, exact order",
+      "category": "ordering",
+      "difficulty": "medium",
+      "prompt": "Build a five-clip montage (red, green, blue, yellow, magenta), 20 frames each at 25 fps, in exactly that order.",
+      "spec": {
+        "profile": {
+          "width": 320,
+          "height": 180,
+          "fps": 25
+        },
+        "clips": [
+          {
+            "color": "#ff0000",
+            "frames": 20
+          },
+          {
+            "color": "#00ff00",
+            "frames": 20
+          },
+          {
+            "color": "#0000ff",
+            "frames": 20
+          },
+          {
+            "color": "#ffff00",
+            "frames": 20
+          },
+          {
+            "color": "#ff00ff",
+            "frames": 20
+          }
+        ]
+      },
+      "golden_summary": "100 frames, 4.0s",
+      "assets": {
+        "video": "assets/05-montage-order.mp4"
+      },
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Five clips in order, 100 frames / 4.0 s.",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[render_match] render matches golden (100 frames, 4.0s)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <producer id=\"p3\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ffff00</property>\n  </producer>\n  <producer id=\"p4\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff00ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p3\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p4\" in=\"0\" out=\"19\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        },
+        {
+          "name": "wrong_swap_middle",
+          "label": "wrong",
+          "failure_class": "wrong-clip-order",
+          "description": "Green and yellow swapped \u2014 a subtle ordering error that keeps the duration identical but renders the wrong sequence.",
+          "passed": false,
+          "score": 0.0,
+          "detail": "[render_match] render differs: content (frame hash differs)",
+          "mlt_xml": "<?xml version=\"1.0\" ?>\n<mlt title=\"mlt-forge\">\n  <profile width=\"320\" height=\"180\" frame_rate_num=\"25\" frame_rate_den=\"1\" progressive=\"1\"/>\n  <producer id=\"p0\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff0000</property>\n  </producer>\n  <producer id=\"p1\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ffff00</property>\n  </producer>\n  <producer id=\"p2\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#0000ff</property>\n  </producer>\n  <producer id=\"p3\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#00ff00</property>\n  </producer>\n  <producer id=\"p4\" in=\"0\" out=\"19\">\n    <property name=\"length\">20</property>\n    <property name=\"mlt_service\">color</property>\n    <property name=\"resource\">#ff00ff</property>\n  </producer>\n  <playlist id=\"pl0\">\n    <entry producer=\"p0\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p1\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p2\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p3\" in=\"0\" out=\"19\"/>\n    <entry producer=\"p4\" in=\"0\" out=\"19\"/>\n  </playlist>\n  <tractor id=\"t0\">\n    <track producer=\"pl0\"/>\n  </tractor>\n</mlt>\n"
+        }
+      ]
+    }
+  ],
+  "leaderboard": [
+    {
+      "model": "expert",
+      "overall": 1.0,
+      "solved": 5,
+      "total": 5,
+      "by_category": {
+        "integrity": 1.0,
+        "timing": 1.0,
+        "ordering": 1.0
+      }
+    },
+    {
+      "model": "naive-llm",
+      "overall": 0.0,
+      "solved": 0,
+      "total": 5,
+      "by_category": {
+        "integrity": 0.0,
+        "timing": 0.0,
+        "ordering": 0.0
+      }
+    }
+  ],
+  "failure_taxonomy": [
+    {
+      "failure_class": "wrong-clip-order",
+      "count": 2,
+      "example_task": "03-clip-order"
+    },
+    {
+      "failure_class": "dangling-producer-ref",
+      "count": 1,
+      "example_task": "01-sequence-integrity"
+    },
+    {
+      "failure_class": "wrong-clip-length",
+      "count": 1,
+      "example_task": "02-clip-duration"
+    },
+    {
+      "failure_class": "dropped-clip",
+      "count": 1,
+      "example_task": "04-dropped-clip"
+    }
+  ]
+}

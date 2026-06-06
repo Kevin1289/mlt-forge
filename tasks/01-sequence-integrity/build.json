@@ -1,0 +1,11 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Three clips with valid producer ids p0/p1/p2 referenced by the playlist." },
+    { "name": "wrong_dangling", "label": "wrong",
+      "perturb": { "type": "dangling_producer", "index": 1 },
+      "failure_class": "dangling-producer-ref",
+      "description": "The middle playlist entry references producer 'p_missing', which is never defined — the project fails to load." }
+  ]
+}

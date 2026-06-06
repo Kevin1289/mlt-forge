@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "perturb": null,
+      "failure_class": null,
+      "description": "Five clips in order, 100 frames / 4.0 s.",
+      "produced": {
+        "loads": true,
+        "nframes": 100,
+        "duration_s": 4.0,
+        "frame_hash": "ba37fb58079f913815c7a9610df86d11"
+      }
+    },
+    {
+      "name": "wrong_swap_middle",
+      "label": "wrong",
+      "perturb": {
+        "type": "swap_order",
+        "i": 1,
+        "j": 3
+      },
+      "failure_class": "wrong-clip-order",
+      "description": "Green and yellow swapped \u2014 a subtle ordering error that keeps the duration identical but renders the wrong sequence.",
+      "produced": {
+        "loads": true,
+        "nframes": 100,
+        "duration_s": 4.0,
+        "frame_hash": "063334104d85940b07ed0c10cf011908"
+      }
+    }
+  ]
+}

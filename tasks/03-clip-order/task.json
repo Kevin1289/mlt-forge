@@ -1,0 +1,12 @@
+{
+  "id": "03-clip-order",
+  "title": "Correct clip order (red → green → blue)",
+  "category": "ordering",
+  "difficulty": "medium",
+  "prompt": "Build a timeline that plays the clips in the order red, then green, then blue (25 frames each, 25 fps).",
+  "solvable": true,
+  "spec": { "profile": { "width": 320, "height": 180, "fps": 25 },
+            "clips": [ { "color": "#ff0000", "frames": 25 }, { "color": "#00ff00", "frames": 25 }, { "color": "#0000ff", "frames": 25 } ] },
+  "expected": {},
+  "verifier": { "name": "render_match", "params": { "duration_tol_s": 0.06 } }
+}

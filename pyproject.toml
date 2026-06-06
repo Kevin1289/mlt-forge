@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mltforge"
+version = "0.1.0"
+description = "mlt-forge: an MLT-XML compiler with a render-in-the-loop oracle — turn an edit spec into a melt-renderable project that provably loads and renders frame-exact, plus the dataset that pinpoints where LLMs break on timeline files."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["jsonschema>=4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+mltforge = "mltforge.cli:main"
+
+[tool.setuptools]
+packages = ["mltforge", "mltforge.verifiers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires melt + ffmpeg (live render); skipped by default"]
+addopts = "-m 'not integration'"

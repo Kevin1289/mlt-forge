@@ -1,0 +1,11 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Five clips in order, 100 frames / 4.0 s." },
+    { "name": "wrong_swap_middle", "label": "wrong",
+      "perturb": { "type": "swap_order", "i": 1, "j": 3 },
+      "failure_class": "wrong-clip-order",
+      "description": "Green and yellow swapped — a subtle ordering error that keeps the duration identical but renders the wrong sequence." }
+  ]
+}

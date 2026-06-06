@@ -1,0 +1,12 @@
+{
+  "id": "02-clip-duration",
+  "title": "Exact total duration",
+  "category": "timing",
+  "difficulty": "easy",
+  "prompt": "Build a 3-second timeline: three 1-second color clips (red, green, blue) at 25 fps, for exactly 75 frames total.",
+  "solvable": true,
+  "spec": { "profile": { "width": 320, "height": 180, "fps": 25 },
+            "clips": [ { "color": "#ff0000", "frames": 25 }, { "color": "#00ff00", "frames": 25 }, { "color": "#0000ff", "frames": 25 } ] },
+  "expected": {},
+  "verifier": { "name": "render_match", "params": { "duration_tol_s": 0.06 } }
+}

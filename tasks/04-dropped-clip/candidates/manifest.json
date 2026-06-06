@@ -1,0 +1,33 @@
+{
+  "candidates": [
+    {
+      "name": "correct",
+      "label": "correct",
+      "perturb": null,
+      "failure_class": null,
+      "description": "All four clips, 100 frames / 4.0 s.",
+      "produced": {
+        "loads": true,
+        "nframes": 100,
+        "duration_s": 4.0,
+        "frame_hash": "d81949c94100a48ddfce79a73118e062"
+      }
+    },
+    {
+      "name": "wrong_dropped",
+      "label": "wrong",
+      "perturb": {
+        "type": "drop_clip",
+        "index": 2
+      },
+      "failure_class": "dropped-clip",
+      "description": "The blue clip is missing \u2014 only three clips render (75 frames), a silently shorter timeline.",
+      "produced": {
+        "loads": true,
+        "nframes": 75,
+        "duration_s": 3.0,
+        "frame_hash": "24f1c5d31d23aba6b1e99aa08662ada5"
+      }
+    }
+  ]
+}

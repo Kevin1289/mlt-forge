@@ -1,0 +1,11 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "All four clips, 100 frames / 4.0 s." },
+    { "name": "wrong_dropped", "label": "wrong",
+      "perturb": { "type": "drop_clip", "index": 2 },
+      "failure_class": "dropped-clip",
+      "description": "The blue clip is missing — only three clips render (75 frames), a silently shorter timeline." }
+  ]
+}

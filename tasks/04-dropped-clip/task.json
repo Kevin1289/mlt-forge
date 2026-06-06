@@ -1,0 +1,12 @@
+{
+  "id": "04-dropped-clip",
+  "title": "All four clips present",
+  "category": "timing",
+  "difficulty": "easy",
+  "prompt": "Build a timeline of four 1-second clips (red, green, blue, yellow) at 25 fps — 100 frames total, none dropped.",
+  "solvable": true,
+  "spec": { "profile": { "width": 320, "height": 180, "fps": 25 },
+            "clips": [ { "color": "#ff0000", "frames": 25 }, { "color": "#00ff00", "frames": 25 }, { "color": "#0000ff", "frames": 25 }, { "color": "#ffff00", "frames": 25 } ] },
+  "expected": {},
+  "verifier": { "name": "render_match", "params": { "duration_tol_s": 0.06 } }
+}

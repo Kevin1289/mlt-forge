@@ -1,0 +1,12 @@
+{
+  "id": "01-sequence-integrity",
+  "title": "Three-clip sequence — valid producer references",
+  "category": "integrity",
+  "difficulty": "easy",
+  "prompt": "Build an MLT project that plays three 1-second color clips (red, green, blue) back to back at 25 fps. Every playlist entry must reference a producer that exists.",
+  "solvable": true,
+  "spec": { "profile": { "width": 320, "height": 180, "fps": 25 },
+            "clips": [ { "color": "#ff0000", "frames": 25 }, { "color": "#00ff00", "frames": 25 }, { "color": "#0000ff", "frames": 25 } ] },
+  "expected": {},
+  "verifier": { "name": "render_match", "params": { "duration_tol_s": 0.06 } }
+}

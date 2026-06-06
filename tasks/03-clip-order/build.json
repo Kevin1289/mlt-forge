@@ -1,0 +1,11 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Order red, green, blue." },
+    { "name": "wrong_order", "label": "wrong",
+      "perturb": { "type": "swap_order", "i": 0, "j": 2 },
+      "failure_class": "wrong-clip-order",
+      "description": "First and last clips swapped (blue, green, red). Same duration, same frame count — but the rendered content is wrong, caught only by the per-frame hash." }
+  ]
+}
